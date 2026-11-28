@@ -1,0 +1,47 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    environment:
+      RESOLUTION_DATA_PATH: /workspace/data/silver/nyc311-analysis.jsonl
+      CORS_ORIGINS: http://localhost:3000
+      QDRANT_URL: http://qdrant:6333
+      RESOLUTION_EMBEDDING_DIR: /workspace/data/gold/embeddings
+    depends_on:
+      - qdrant
+    volumes:
+      - ./data:/workspace/data
+    ports: ["8000:8000"]
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000
+    depends_on:
+      api:
+        condition: service_healthy
+    ports: ["3000:3000"]
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    volumes:
+      - qdrant-data:/qdrant/storage
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+
+volumes:
+  qdrant-data:
