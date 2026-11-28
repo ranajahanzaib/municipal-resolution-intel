@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 540" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#181c24"/>
+      <stop offset="100%" stop-color="#0f1218"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="900" height="520" x="10" y="10" rx="10" fill="url(#bg-grad)" stroke="#2b3240" stroke-width="1" filter="url(#shadow)"/>
+
+  <!-- Terminal Header -->
+  <path d="M 10 20 A 10 10 0 0 1 20 10 L 900 10 A 10 10 0 0 1 910 20 L 910 44 L 10 44 Z" fill="#202530" stroke="#2b3240" stroke-width="1"/>
+  <circle cx="34" cy="27" r="6" fill="#ff5f56"/>
+  <circle cx="54" cy="27" r="6" fill="#ffbd2e"/>
+  <circle cx="74" cy="27" r="6" fill="#27c93f"/>
+  <text x="460" y="31" fill="#7d8799" font-family="-apple-system, BlinkMacSystemFont, 'SF Mono', monospace" font-size="12" font-weight="600" text-anchor="middle">terminal — resolution-intel pipeline &amp; detect-templates</text>
+
+  <!-- Content -->
+  <g font-family="'SF Mono', 'Fira Code', Menlo, Consolas, monospace" font-size="12.5" line-height="1.5">
+    <!-- Command 1 -->
+    <text x="32" y="74" fill="#38bdf8" font-weight="bold">$</text>
+    <text x="48" y="74" fill="#f1f5f9" font-weight="bold">resolution-intel pipeline --input data/bronze/nyc311.jsonl --output data/silver/nyc311-analysis.jsonl</text>
+
+    <text x="32" y="98" fill="#94a3b8">{</text>
+    <text x="52" y="118" fill="#a5b4fc">"stage"</text><text x="105" y="118" fill="#cbd5e1">: </text><text x="120" y="118" fill="#86efac">"normalize-score"</text><text x="250" y="118" fill="#cbd5e1">,</text>
+    <text x="52" y="138" fill="#a5b4fc">"methodology_version"</text><text x="210" y="138" fill="#cbd5e1">: </text><text x="225" y="138" fill="#86efac">"rules-0.2"</text><text x="305" y="138" fill="#cbd5e1">,</text>
+    <text x="52" y="158" fill="#a5b4fc">"input_path"</text><text x="140" y="158" fill="#cbd5e1">: </text><text x="155" y="158" fill="#86efac">"data/bronze/nyc311.jsonl"</text><text x="345" y="158" fill="#cbd5e1">,</text>
+    <text x="52" y="178" fill="#a5b4fc">"output_path"</text><text x="148" y="178" fill="#cbd5e1">: </text><text x="163" y="178" fill="#86efac">"data/silver/nyc311-analysis.jsonl"</text><text x="430" y="178" fill="#cbd5e1">,</text>
+    <text x="52" y="198" fill="#a5b4fc">"record_count"</text><text x="155" y="198" fill="#cbd5e1">: </text><text x="170" y="198" fill="#fde047">2600</text><text x="205" y="198" fill="#cbd5e1">,</text>
+    <text x="52" y="218" fill="#a5b4fc">"unique_description_count"</text><text x="250" y="218" fill="#cbd5e1">: </text><text x="265" y="218" fill="#fde047">110</text><text x="290" y="218" fill="#cbd5e1">,</text>
+    <text x="52" y="238" fill="#a5b4fc">"exact_template_count"</text><text x="218" y="238" fill="#cbd5e1">: </text><text x="233" y="238" fill="#fde047">62</text><text x="250" y="238" fill="#cbd5e1">,</text>
+    <text x="52" y="258" fill="#a5b4fc">"duration_seconds"</text><text x="190" y="258" fill="#cbd5e1">: </text><text x="205" y="258" fill="#fde047">0.171</text>
+    <text x="32" y="278" fill="#94a3b8">}</text>
+
+    <!-- Command 2 -->
+    <text x="32" y="322" fill="#38bdf8" font-weight="bold">$</text>
+    <text x="48" y="322" fill="#f1f5f9" font-weight="bold">resolution-intel detect-templates --input data/silver/nyc311-analysis.jsonl</text>
+
+    <text x="32" y="346" fill="#94a3b8">{</text>
+    <text x="52" y="366" fill="#a5b4fc">"stage"</text><text x="105" y="366" fill="#cbd5e1">: </text><text x="120" y="366" fill="#86efac">"near-template-detection"</text><text x="305" y="366" fill="#cbd5e1">,</text>
+    <text x="52" y="386" fill="#a5b4fc">"methodology_version"</text><text x="210" y="386" fill="#cbd5e1">: </text><text x="225" y="386" fill="#86efac">"simhash-lsh-0.1"</text><text x="360" y="386" fill="#cbd5e1">,</text>
+    <text x="52" y="406" fill="#a5b4fc">"unique_description_count"</text><text x="250" y="406" fill="#cbd5e1">: </text><text x="265" y="406" fill="#fde047">110</text><text x="290" y="406" fill="#cbd5e1">,</text>
+    <text x="52" y="426" fill="#a5b4fc">"candidate_count"</text><text x="180" y="426" fill="#cbd5e1">: </text><text x="195" y="426" fill="#fde047">4400</text><text x="230" y="426" fill="#cbd5e1">,</text>
+    <text x="52" y="446" fill="#a5b4fc">"accepted_pair_count"</text><text x="210" y="446" fill="#cbd5e1">: </text><text x="225" y="446" fill="#fde047">2</text><text x="235" y="446" fill="#cbd5e1">,</text>
+    <text x="52" y="466" fill="#a5b4fc">"candidate_cap_reached"</text><text x="225" y="466" fill="#cbd5e1">: </text><text x="240" y="466" fill="#f87171">false</text><text x="280" y="466" fill="#cbd5e1">,</text>
+    <text x="52" y="486" fill="#a5b4fc">"duration_seconds"</text><text x="190" y="486" fill="#cbd5e1">: </text><text x="205" y="486" fill="#fde047">0.118</text>
+    <text x="32" y="506" fill="#94a3b8">}</text>
+  </g>
+</svg>

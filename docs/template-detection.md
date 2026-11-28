@@ -1,0 +1,7 @@
+# Template detection
+
+The normalization pipeline counts exact matches after case, punctuation, and whitespace normalization plus pattern substitution. The separate `resolution-intel detect-templates` stage proposes near-duplicate groups over unique `template_text` values. It uses deterministic 32-bit SimHash locality-sensitive buckets over character trigrams, then verifies candidates with character-ngram Jaccard (default 0.82) or token Jaccard (default 0.72). Each accepted pair records both similarities; connected components become groups with stable IDs derived from sorted member text IDs. Outputs contain IDs and scores, not source descriptions.
+
+The stage records input/output SHA-256 hashes, thresholds, candidate counts, whether the candidate cap was reached, and the number of skipped crowded buckets. A bucket larger than `--bucket-cap` is skipped to avoid quadratic expansion; candidate generation stops at `--candidate-cap`. Consequently this is a bounded proposal method: it can miss matches in crowded buckets or after a cap, and connected components can join endpoints that were not directly verified against each other. Tune caps for the dataset and inspect candidate pairs before using groups as evidence. No accuracy claim is made; evaluate precision/recall and subgroup behavior against an annotated pair sample. Exact or near repetition is a measurable language pattern and does not establish that a response was meaningless.
+
+Example: `resolution-intel detect-templates --input data/silver/nyc311-analysis.jsonl --output data/gold/templates`.

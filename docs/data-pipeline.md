@@ -1,0 +1,7 @@
+# Data pipeline
+
+`resolution-intel ingest` fetches a bounded Socrata slice and writes source JSONL pages, a resumable keyset checkpoint, and a manifest with field mapping, query bounds, provenance URL, counts, timestamp, and SHA-256. An optional JSON adapter config maps a municipality's source columns to canonical request/text fields. Bulk CSV and local Parquet files can enter at the normalization stage.
+
+`resolution-intel pipeline` creates redacted normalized silver records, taxonomy cues, independent text-score components, exact-template counts, and an atomic output manifest. Original resolution text stays in bronze. `resolution-intel embed` builds a SQLite text/request catalog and batches unique redacted descriptions into resumable Parquet vector parts. `resolution-intel cluster-project` fits UMAP/PCA, HDBSCAN, and BERTopic when the optional extra is available. `resolution-intel index` writes the model-run vectors to Qdrant.
+
+Embedding, projection, and index manifests capture model/configuration, parent IDs, source hashes, record counts, and stage metadata. The API rejects stale projections when the silver artifact hash changes. ML stages can resume from saved artifacts/checkpoints. The current normalization stage holds a bounded extract in memory, and projection/clustering can require substantial memory; full 23M-row operation still needs partitioned/streaming execution and measured resource budgets.
