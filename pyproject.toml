@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "municipal-resolution-intel"
+version = "0.1.0"
+description = "Reproducible analysis of municipal service request resolution language"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["fastapi", "uvicorn[standard]", "pydantic", "polars", "pyarrow", "duckdb", "httpx"]
+
+[project.optional-dependencies]
+ml = ["sentence-transformers", "bertopic", "umap-learn", "hdbscan", "scikit-learn", "scipy", "qdrant-client"]
+dev = ["pytest", "ruff", "pyright"]
+
+[project.scripts]
+resolution-intel = "resolution_intel.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "apps/api"}
+
+[tool.setuptools.packages.find]
+where = ["apps/api"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E9", "F"]
+
+[tool.pyright]
+pythonVersion = "3.11"
+typeCheckingMode = "basic"
+reportMissingImports = "none"
