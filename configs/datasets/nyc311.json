@@ -1,0 +1,20 @@
+{
+  "adapter_id": "nyc-311-socrata",
+  "domain": "data.cityofnewyork.us",
+  "dataset_id": "erm2-nwe9",
+  "fields": {
+    "unique_key": "unique_key",
+    "created_date": "created_date",
+    "closed_date": "closed_date",
+    "agency": "agency",
+    "agency_name": "agency_name",
+    "complaint_type": "complaint_type",
+    "descriptor": "descriptor",
+    "status": "status",
+    "resolution_description": "resolution_description",
+    "resolution_action_updated_date": "resolution_action_updated_date",
+    "borough": "borough",
+    "community_board": "community_board",
+    "open_data_channel_type": "open_data_channel_type"
+  }
+}
